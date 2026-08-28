@@ -1,0 +1,47 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In — ShopDigital</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-card">
+            <div class="brand" style="justify-content:center;"><span class="dot"></span> Shopio</div>
+            <p class="h2" style="text-align:center;">Welcome back</p>
+            <p class="sub" style="text-align:center;">Log in to your shop dashboard</p>
+
+            <div id="banner" class="banner"></div>
+
+            <form id="loginForm" novalidate>
+                <div class="field" id="f-identifier">
+                    <label for="identifier">Email or Mobile</label>
+                    <input type="text" id="identifier" name="identifier" placeholder="rekha@shop.com" required>
+                    <div class="error-text">Please enter your email or mobile number.</div>
+                </div>
+
+                <div class="field" id="f-password">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••••" required>
+                    <div class="error-text">Please enter your password.</div>
+                </div>
+
+                <div class="forgot-link" id="forgotLink">Forgot password?</div>
+
+                <button type="submit" class="btn btn-primary" id="submitBtn">
+                    <span class="spinner"></span>
+                    <span class="btn-label">Log In</span>
+                </button>
+            </form>
+
+            <div class="link-row">New here? <a href="signup.html">Create an account</a></div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/api-client.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up — ShopDigital</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-card">
+            <div class="brand"><span class="dot"></span> Shopio</div>
+
+            <div class="progress-row">
+                <div class="seg done"></div><div class="seg done"></div>
+                <div class="seg"></div><div class="seg"></div>
+            </div>
+
+            <p class="h2">Tell us about your shop</p>
+            <p class="sub">This helps us set up the right billing fields and product attributes for you.</p>
+
+            <div id="banner" class="banner"></div>
+
+            <form id="signupForm" novalidate>
+                <div class="field" id="f-businessName">
+                    <label for="businessName">Business Name</label>
+                    <input type="text" id="businessName" name="businessName" placeholder="e.g. Rekha Fashions" required>
+                    <div class="error-text">Please enter your business name.</div>
+                </div>
+
+                <div class="two-col">
+                    <div class="field" id="f-businessType">
+                        <label for="businessType">Business Type</label>
+                        <select id="businessType" name="businessType" required>
+                            <option value="" disabled selected>Select type…</option>
+                            <option value="CLOTHING">👗 Clothing & Apparel</option>
+                            <option value="GROCERY">🛒 Grocery</option>
+                            <option value="ELECTRONICS">💻 Electronics</option>
+                            <option value="HARDWARE">🔧 Hardware</option>
+                            <option value="FURNITURE">🛋 Furniture</option>
+                            <option value="SALON">💇 Salon & Spa</option>
+                            <option value="REPAIR">🛠 Repair Shop</option>
+                            <option value="WHOLESALE">📦 Wholesale</option>
+                            <option value="SERVICES">🧾 Services</option>
+                            <option value="OTHER">🏬 Other</option>
+                        </select>
+                        <div class="error-text">Please choose a business type.</div>
+                    </div>
+                    <div class="field" id="f-currency">
+                        <label for="currency">Currency</label>
+                        <select id="currency" name="currency">
+                            <option value="INR">₹ INR</option>
+                            <option value="USD">$ USD</option>
+                            <option value="AED">د.إ AED</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field" id="f-address">
+                    <label for="addressLine">Shop Address</label>
+                    <input type="text" id="addressLine" name="addressLine" placeholder="12 MG Road, Pune, Maharashtra">
+                </div>
+
+                <div class="two-col">
+                    <div class="field" id="f-mobile">
+                        <label for="ownerMobile">Mobile Number</label>
+                        <input type="tel" class="mono" id="ownerMobile" name="ownerMobile" placeholder="+91 9800000000">
+                        <div class="error-text">Enter a valid mobile number.</div>
+                    </div>
+                    <div class="field" id="f-gstin">
+                        <label for="gstin">GSTIN (optional)</label>
+                        <input type="text" class="mono" id="gstin" name="gstin" placeholder="27AAAAA0000A1Z5">
+                    </div>
+                </div>
+
+                <div class="field" id="f-email">
+                    <label for="ownerEmail">Email</label>
+                    <input type="email" id="ownerEmail" name="ownerEmail" placeholder="rekha@shop.com">
+                    <div class="error-text">Enter a valid email address.</div>
+                    <div class="hint">Provide email or mobile — at least one is required.</div>
+                </div>
+
+                <div class="field" id="f-ownerName">
+                    <label for="ownerFullName">Your Full Name</label>
+                    <input type="text" id="ownerFullName" name="ownerFullName" placeholder="Rekha Oberoi" required>
+                    <div class="error-text">Please enter your name.</div>
+                </div>
+
+                <div class="field" id="f-password">
+                    <label for="password">Create Password</label>
+                    <input type="password" id="password" name="password" placeholder="At least 8 characters" required minlength="8">
+                    <div class="error-text">Password must be at least 8 characters.</div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="submitBtn">
+                    <span class="spinner"></span>
+                    <span class="btn-label">Create My Account →</span>
+                </button>
+            </form>
+
+            <div class="link-row">Already have an account? <a href="login.html">Log in</a></div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/api-client.js"></script>
+    <script src="js/signup.js"></script>
+</body>
+</html>

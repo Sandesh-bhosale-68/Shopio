@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — ShopDigital</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <div class="brand" style="margin:0;"><span class="dot"></span> ShopDigital</div>
+            <div class="topbar-actions">
+                <div class="greeting" id="greetingText">Hi there 👋</div>
+                <button class="icon-btn" id="refreshBtn" title="Refresh">⟳</button>
+                <div class="avatar-pill" id="logoutTrigger" title="Log out">
+                    <span class="circle" id="avatarInitial">?</span>
+                    <span id="userName">Account</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="dash-main">
+            <div class="trial-banner" id="trialBanner" style="display:none;">
+                <span>🎉 You're on a free trial. Upgrade any time to unlock more features.</span>
+                <span class="muted-link" style="color:#7A5A16; cursor:pointer;">Upgrade</span>
+            </div>
+
+            <div class="quick-actions">
+                <button class="btn btn-primary" id="newSaleBtn">+ New Sale</button>
+                <button class="btn btn-outline" id="addCustomerBtn">+ Add Customer</button>
+                <button class="btn btn-outline" id="addProductBtn">+ Add Product</button>
+            </div>
+
+            <div class="stat-grid" id="statGrid">
+                <div class="stat-card">
+                    <div class="label">Today's Sales</div>
+                    <div class="value skeleton"></div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">Bills Made Today</div>
+                    <div class="value skeleton"></div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">New Customers</div>
+                    <div class="value skeleton"></div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">Low Stock Items</div>
+                    <div class="value skeleton"></div>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="col-main">
+                    <div class="panel">
+                        <p class="panel-title">Sales — Last 7 Days</p>
+                        <div class="trend-chart" id="trendChart">
+                            <div class="empty-state">Loading trend…</div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <p class="panel-title">Top Products Today <span class="muted-link">View all</span></p>
+                        <div id="topProductsList">
+                            <div class="empty-state">Loading…</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-side">
+                    <div class="panel">
+                        <p class="panel-title">Recent Sales <span class="muted-link">View all</span></p>
+                        <div id="recentSalesList">
+                            <div class="empty-state">Loading…</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/api-client.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
