@@ -1,4 +1,5 @@
 ﻿using Shopio.Application.Common.Interfaces;
+using System.Security.Claims;
 
 namespace Shopio.Infrastructure.Security
 {
@@ -17,7 +18,8 @@ namespace Shopio.Infrastructure.Security
             if (!IsAuthenticated) return;
 
             var tenantClaim = user!.FindFirst("tenant_id")?.Value;
-            var subClaim = user.FindFirst("sub")?.Value;
+            var subClaim = user.FindFirst("sub")?.Value
+                ?? user.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
             TenantId = Guid.TryParse(tenantClaim, out var t) ? t : null;
             UserId = Guid.TryParse(subClaim, out var u) ? u : null;

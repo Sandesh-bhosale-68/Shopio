@@ -1,0 +1,95 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customers — ShopDigital</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <div class="brand" style="margin:0;"><a href="dashboard.html" style="text-decoration:none;color:inherit;">← ShopDigital</a></div>
+            <div class="topbar-actions">
+                <div class="greeting">Customers</div>
+                <div class="avatar-pill" id="logoutTrigger" title="Log out">
+                    <span class="circle" id="avatarInitial">?</span>
+                    <span id="userName">Account</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="customers-main">
+            <div class="customers-toolbar">
+                <input type="text" id="searchInput" placeholder="Search by name or mobile…">
+                <button class="btn btn-primary" id="addCustomerBtn">+ Add Customer</button>
+            </div>
+
+            <div id="banner" class="banner"></div>
+
+            <table class="customer-table">
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Total Spent</th>
+                        <th>Visits</th>
+                        <th>Last Visit</th>
+                    </tr>
+                </thead>
+                <tbody id="customerTableBody">
+                    <tr><td colspan="4" class="empty-state">Loading…</td></tr>
+                </tbody>
+            </table>
+
+            <div class="customer-cards" id="customerCards"></div>
+
+            <div class="pagination-row">
+                <span id="pageInfo"></span>
+                <div>
+                    <button class="btn btn-outline" id="prevPageBtn">← Prev</button>
+                    <button class="btn btn-outline" id="nextPageBtn">Next →</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add / Edit customer modal -->
+    <div class="modal-overlay" id="customerModal">
+        <div class="modal-box">
+            <p class="h2" id="modalTitle">Add Customer</p>
+            <div id="modalBanner" class="banner"></div>
+            <form id="customerForm" novalidate>
+                <div class="field" id="f-fullName">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" required>
+                    <div class="error-text">Please enter a name.</div>
+                </div>
+                <div class="field" id="f-mobile">
+                    <label for="mobileInput">Mobile Number</label>
+                    <input type="tel" class="mono" id="mobileInput" placeholder="+91 9800000000">
+                    <div class="error-text">Enter a valid mobile number.</div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" id="cancelModalBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveCustomerBtn">
+                        <span class="spinner"></span>
+                        <span class="btn-label">Save</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Customer detail slide-over -->
+    <div class="slideover-overlay" id="detailOverlay">
+        <div class="slideover-panel">
+            <span class="slideover-close" id="closeDetailBtn">✕</span>
+            <div id="detailContent"><div class="empty-state">Loading…</div></div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/api-client.js"></script>
+    <script src="js/customers.js"></script>
+</body>
+</html>

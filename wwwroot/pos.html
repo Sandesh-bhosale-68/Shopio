@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Sale — ShopDigital</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <div class="brand" style="margin:0;"><a href="dashboard.html" style="text-decoration:none;color:inherit;">← ShopDigital</a></div>
+            <div class="topbar-actions">
+                <div class="greeting">New Sale</div>
+                <div class="avatar-pill" id="logoutTrigger" title="Log out">
+                    <span class="circle" id="avatarInitial">?</span>
+                    <span id="userName">Account</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="pos-shell">
+            <!-- Left: product search + grid -->
+            <section>
+                <div class="pos-search-box">
+                    <input type="text" id="productSearch" placeholder="Search products by name or SKU…" autocomplete="off">
+                </div>
+                <div class="product-grid" id="productGrid">
+                    <div class="empty-state">Start typing to search products…</div>
+                </div>
+            </section>
+
+            <!-- Right: cart / checkout -->
+            <aside class="cart-panel">
+                <h3>Current Sale</h3>
+
+                <div class="customer-picker">
+                    <input type="text" id="customerSearch" placeholder="Search customer by name/mobile or leave blank for walk-in" autocomplete="off">
+                    <div class="customer-suggestions" id="customerSuggestions"></div>
+                    <div class="customer-chip" id="selectedCustomerChip" style="display:none;">
+                        <span id="selectedCustomerLabel"></span>
+                        <span class="remove" id="clearCustomerBtn">✕</span>
+                    </div>
+                </div>
+
+                <div class="cart-items" id="cartItems">
+                    <div class="cart-empty">Cart is empty — add products from the left.</div>
+                </div>
+
+                <div class="totals-row"><span>Subtotal</span><span id="subtotalDisplay">₹0</span></div>
+                <div class="totals-row"><span>Discount</span><input type="number" id="discountInput" value="0" min="0"></div>
+                <div class="totals-row"><span>Tax</span><input type="number" id="taxInput" value="0" min="0"></div>
+                <div class="totals-row grand"><span>Total</span><span id="totalDisplay">₹0</span></div>
+
+                <div class="payment-methods" id="paymentMethods"></div>
+
+                <div class="totals-row" id="tenderedRow" style="display:none;">
+                    <span>Amount Tendered</span><input type="number" id="tenderedInput" min="0">
+                </div>
+                <div class="totals-row" id="changeRow" style="display:none;">
+                    <span>Change</span><span id="changeDisplay">₹0</span>
+                </div>
+
+                <div id="banner" class="banner" style="margin-top:10px;"></div>
+
+                <button class="btn btn-primary" id="completeSaleBtn" style="margin-top:10px;">
+                    <span class="spinner"></span>
+                    <span class="btn-label">Complete Sale</span>
+                </button>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Receipt modal -->
+    <div class="modal-overlay" id="receiptModal">
+        <div class="modal-box">
+            <div class="receipt-header">
+                <div class="check">✅</div>
+                <p class="h2" style="text-align:center;">Sale Completed</p>
+                <p class="sub" style="text-align:center;" id="receiptInvoiceNumber"></p>
+            </div>
+            <div id="receiptLines"></div>
+            <div class="receipt-total">
+                <span>Total Paid</span><span id="receiptTotal"></span>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-outline" id="printReceiptBtn">🖨 Print</button>
+                <button class="btn btn-primary" id="newSaleAfterBtn">+ New Sale</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/api-client.js"></script>
+    <script src="js/pos.js"></script>
+</body>
+</html>

@@ -59,7 +59,7 @@ namespace Shopio.Controllers
             return Ok(ApiResponse<LoginResult>.Ok(result.Value!, "Login successful."));
         }
 
-        // POST /api/auth/refresh-token
+
         [HttpPost("refresh-token")]
         public async Task<IActionResult> Refresh([FromBody] RefreshTokenRequest request, CancellationToken ct)
         {
@@ -74,18 +74,9 @@ namespace Shopio.Controllers
     }
 }
 
-public record SignupRequest(
-    string BusinessName,
-    string BusinessTypeCode,
-    string? CurrencyCode,
-    string? AddressLine,
-    string? Gstin,
-    string OwnerFullName,
-    string? OwnerEmail,
-    string? OwnerMobile,
-    string Password);
+public record SignupRequest(string BusinessName, string BusinessTypeCode, string? CurrencyCode, string? AddressLine, string? Gstin, string OwnerFullName, string? OwnerEmail, string? OwnerMobile, string Password);
 
 public record LoginRequest(string Identifier, string Password);
 
-public record RefreshTokenRequest(string RefreshToken);
+public record  RefreshTokenRequest(string RefreshToken);
 

@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory — ShopDigital</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <div class="brand" style="margin:0;"><a href="dashboard.html" style="text-decoration:none;color:inherit;">← ShopDigital</a></div>
+            <div class="topbar-actions">
+                <div class="greeting">Inventory</div>
+                <a href="products.html" class="icon-btn" title="Products" style="text-decoration:none;">🏷</a>
+                <div class="avatar-pill" id="logoutTrigger" title="Log out">
+                    <span class="circle" id="avatarInitial">?</span>
+                    <span id="userName">Account</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="inventory-main">
+            <div class="toolbar-row">
+                <input type="text" id="searchInput" placeholder="Search by product name or SKU…">
+                <span class="toggle-chip" id="lowStockToggle">⚠ Low Stock Only</span>
+            </div>
+
+            <div id="banner" class="banner"></div>
+
+            <table class="data-table">
+                <thead>
+                    <tr><th>Product</th><th>SKU</th><th>Stock</th><th>Reorder Level</th><th>Price</th><th>Status</th><th></th></tr>
+                </thead>
+                <tbody id="inventoryTableBody">
+                    <tr><td colspan="7" class="empty-state">Loading…</td></tr>
+                </tbody>
+            </table>
+
+            <div class="mobile-cards" id="inventoryCards"></div>
+
+            <div class="pagination-row">
+                <span id="pageInfo"></span>
+                <div>
+                    <button class="btn btn-outline" id="prevPageBtn">← Prev</button>
+                    <button class="btn btn-outline" id="nextPageBtn">Next →</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Adjust stock / ledger modal -->
+    <div class="modal-overlay" id="adjustModal">
+        <div class="modal-box">
+            <p class="h2" id="adjustModalTitle">Adjust Stock</p>
+            <p class="sub" id="adjustModalSub"></p>
+
+            <div id="adjustBanner" class="banner"></div>
+
+            <form id="adjustForm">
+                <div class="two-col">
+                    <div class="field">
+                        <label for="changeQty">Change Quantity</label>
+                        <input type="number" id="changeQty" placeholder="e.g. 5 or -2" required>
+                        <div class="hint">Positive = add stock, negative = remove.</div>
+                    </div>
+                    <div class="field">
+                        <label for="adjustReason">Reason</label>
+                        <input type="text" id="adjustReason" placeholder="e.g. Damaged, Stock count correction">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" id="cancelAdjustBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveAdjustBtn">
+                        <span class="spinner"></span>
+                        <span class="btn-label">Apply Adjustment</span>
+                    </button>
+                </div>
+            </form>
+
+            <div class="section-label">Recent Movement</div>
+            <div id="ledgerList"><div class="empty-state">Loading…</div></div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/api-client.js"></script>
+    <script src="js/inventory.js"></script>
+</body>
+</html>

@@ -171,8 +171,8 @@
         window.location.href = "login.html";
     });
 
-    // Quick actions point at screens delivered in later phases.
-    document.getElementById("newSaleBtn").addEventListener("click", () => alert("POS Sale screen ships in Phase 3."));
-    document.getElementById("addCustomerBtn").addEventListener("click", () => alert("Customers screen ships in Phase 3."));
-    document.getElementById("addProductBtn").addEventListener("click", () => alert("Products screen ships in Phase 4."));
+    // Quick actions now route to the real Phase 3/4 screens.
+    document.getElementById("newSaleBtn").addEventListener("click", () => (window.location.href = "pos.html"));
+    document.getElementById("addCustomerBtn").addEventListener("click", () => (window.location.href = "customers.html"));
+    document.getElementById("addProductBtn").addEventListener("click", () => (window.location.href = "products.html"));
 })();

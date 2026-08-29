@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products — ShopDigital</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <div class="brand" style="margin:0;"><a href="dashboard.html" style="text-decoration:none;color:inherit;">← ShopDigital</a></div>
+            <div class="topbar-actions">
+                <div class="greeting">Products</div>
+                <a href="inventory.html" class="icon-btn" title="Inventory" style="text-decoration:none;">📦</a>
+                <div class="avatar-pill" id="logoutTrigger" title="Log out">
+                    <span class="circle" id="avatarInitial">?</span>
+                    <span id="userName">Account</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="products-main">
+            <div class="toolbar-row">
+                <input type="text" id="searchInput" placeholder="Search products…">
+                <select id="categoryFilter"><option value="">All Categories</option></select>
+                <button class="btn btn-outline" id="addCategoryBtn">+ Category</button>
+                <button class="btn btn-primary" id="addProductBtn">+ Add Product</button>
+            </div>
+
+            <div id="banner" class="banner"></div>
+
+            <table class="data-table">
+                <thead>
+                    <tr><th>Product</th><th>Category</th><th>Variants</th><th>Stock</th><th>Price Range</th><th>Status</th></tr>
+                </thead>
+                <tbody id="productTableBody">
+                    <tr><td colspan="6" class="empty-state">Loading…</td></tr>
+                </tbody>
+            </table>
+
+            <div class="mobile-cards" id="productCards"></div>
+
+            <div class="pagination-row">
+                <span id="pageInfo"></span>
+                <div>
+                    <button class="btn btn-outline" id="prevPageBtn">← Prev</button>
+                    <button class="btn btn-outline" id="nextPageBtn">Next →</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add category modal -->
+    <div class="modal-overlay" id="categoryModal">
+        <div class="modal-box">
+            <p class="h2">Add Category</p>
+            <div id="categoryBanner" class="banner"></div>
+            <form id="categoryForm">
+                <div class="field">
+                    <label for="categoryName">Category Name</label>
+                    <input type="text" id="categoryName" required placeholder="e.g. Sarees">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" id="cancelCategoryBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add / Edit product modal -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-box wide">
+            <p class="h2" id="productModalTitle">Add Product</p>
+            <div id="productBanner" class="banner"></div>
+            <form id="productForm" novalidate>
+                <div class="two-col">
+                    <div class="field" id="f-name">
+                        <label for="productName">Product Name</label>
+                        <input type="text" id="productName" required>
+                        <div class="error-text">Please enter a product name.</div>
+                    </div>
+                    <div class="field">
+                        <label for="productCategory">Category</label>
+                        <select id="productCategory"><option value="">Uncategorized</option></select>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="productDescription">Description (optional)</label>
+                    <input type="text" id="productDescription" placeholder="Short description shown on invoices/catalog">
+                </div>
+
+                <div id="dynamicProductFields"></div>
+
+                <div class="section-label">Variants</div>
+                <div class="variant-row" style="font-size:10.5px; color:var(--muted); font-weight:600;">
+                    <span>Label (e.g. Red/M)</span><span>SKU</span><span>Price</span><span>Cost</span><span>Opening Stock</span><span></span>
+                </div>
+                <div id="variantRows"></div>
+                <span class="add-variant-link" id="addVariantRowBtn">+ Add another variant</span>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" id="cancelProductBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveProductBtn">
+                        <span class="spinner"></span>
+                        <span class="btn-label">Save Product</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/api-client.js"></script>
+    <script src="js/products.js"></script>
+</body>
+</html>
